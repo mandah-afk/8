@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мартын 8-ны баярын мэнд, Ээждээ!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite ease-in-out; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            transform: translateY(0);
+            animation: floatCard 6s ease-in-out infinite;
+            border: 5px solid #fff;
+        }
+
+        .age-badge {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: -80px auto 20px;
+            box-shadow: 0 10px 30px rgba(253, 160, 133, 0.5);
+            border: 6px solid white;
+            position: relative;
+            z-index: 20;
+        }
+
+        .age-number {
+            font-family: 'Fredoka One', cursive;
+            font-size: 5rem;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        h1 { font-family: 'Fredoka One', cursive; color: #764ba2; font-size: 2.2rem; margin-top: 0; margin-bottom: 5px; }
+        .name { font-family: 'Fredoka One', cursive; font-size: 2.8rem; background: linear-gradient(to right, #ff8a00, #da1b60);  -webkit-text-fill-color: transparent; margin: 10px 0; text-transform: uppercase; letter-spacing: 2px; }
+        p { color: #555; font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px; }
+        .highlight { color: #764ba2; font-weight: 600; }
+
+        .btn {
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 7px 20px rgba(0, 114, 255, 0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 114, 255, 0.5); }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: red;
+            top: 0;
+            opacity: 0;
+            animation: drop 4s ease-in forwards;
+            transform: rotate(45deg);
+        }
+        /* CSS-ээр зүрх хэлбэр үүсгэх */
+        .confetti-piece::before,
+        .confetti-piece::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .confetti-piece::before { top: -6px; left: 0; }
+        .confetti-piece::after { top: 0; left: -6px; }
+
+        .balloon { position: absolute; bottom: -150px; width: 50px; height: 65px; background: red; border-radius: 50%; animation: rise 8s infinite ease-in; z-index: 5; }
+        .balloon::after { content: ''; position: absolute; bottom: -10px; left: 23px; border: 3px solid rgba(0,0,0,0.2); }
+
+        @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes drop { 0% { opacity: 1; top: 50%; transform: translateX(0) rotateZ(0deg); } 100% { opacity: 0; top: 110%; transform: translateX(100px) rotateZ(720deg); } }
+        @keyframes rise { 0% { bottom: -150px; transform: translateX(0) rotate(0deg); opacity: 1; } 50% { opacity: 1; } 100% { bottom: 110%; transform: translateX(50px) rotate(10deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="balloon" style="left: 10%; background: #ff6b6b; animation-duration: 7s;"></div>
+    <div class="balloon" style="left: 30%; background: #feca57; animation-duration: 9s; animation-delay: 1s;"></div>
+    <div class="balloon" style="left: 70%; background: #48dbfb; animation-duration: 8s; animation-delay: 3s;"></div>
+    <div class="balloon" style="left: 90%; background: #ff9ff3; animation-duration: 10s; animation-delay: 2s;"></div>
+
+    <div class="card" id="card">
+        <div class="age-badge">
+            <span class="age-number">💖</span>
+        </div>
+
+        <h1>Мартын 8-ны баярын мэнд!</h1>
+        <div class="name">Ээждээ</div>
+        
+        <p>
+            Ээжээ, энэ өдөр танд аз жаргал, инээмсэглэл дүүрэн байх болтугай! 💖
+        </p>
+        
+        <button class="btn" onclick="celebrate()">💐 Ээждээ баяр хүргэе 💐</button>
+    </div>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for(let i=0; i<50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 4 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function celebrate() {
+            const card = document.getElementById('card');
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#1dd1a1', '#f368e0'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                confetti.style.left = (Math.random() * card.offsetWidth) + 'px';
+                confetti.style.top = (Math.random() * 100) + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                card.appendChild(confetti);
+                setTimeout(() => { confetti.remove(); }, 4000);
+            }
+        }
+
+        createStars();
+    </script>
+</body>
+</html>
